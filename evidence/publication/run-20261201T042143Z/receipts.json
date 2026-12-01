@@ -1,0 +1,188 @@
+[
+  {
+    "timestamp": "2026-12-01T04:21:43.201037+00:00",
+    "task": "publication-final",
+    "gate_id": "G-TRACER",
+    "requirement": "RRCA-TRACER-001",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-TRACER.log",
+    "evidence_hash_reason": "78d0731b2b0137d6d42fd1ce061c4f264b3b64706219f2e9ed11e89e6a4d6fe1",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "run",
+      "python",
+      "scripts/tracer.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:21:43.450923+00:00",
+    "task": "publication-final",
+    "gate_id": "G-TEST",
+    "requirement": "VV-002",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-TEST.log",
+    "evidence_hash_reason": "09bc889d489f03a06a98a856b0845a35b9166a7dcae0dfb52bb729b2af5c4e7a",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "run",
+      "pytest",
+      "-q",
+      "--cov",
+      "--cov-report=json:evidence/coverage.json",
+      "--junitxml=evidence/pytest.xml"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:22:11.925452+00:00",
+    "task": "publication-final",
+    "gate_id": "G-STRUCTURE",
+    "requirement": "SC-003-004",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-STRUCTURE.log",
+    "evidence_hash_reason": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "run",
+      "python",
+      "scripts/check_structure.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:22:12.078395+00:00",
+    "task": "publication-final",
+    "gate_id": "G-LINT",
+    "requirement": "R_STRUCTURE",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-LINT.log",
+    "evidence_hash_reason": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "run",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:22:12.273402+00:00",
+    "task": "publication-final",
+    "gate_id": "G-SCHEMA",
+    "requirement": "RE-008",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-SCHEMA.log",
+    "evidence_hash_reason": "73a9023b0c85241e294d8e8704a23954a262111a897f93b87b11677bc04e0ed6",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "run",
+      "python",
+      "scripts/check_schema.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:22:12.609104+00:00",
+    "task": "publication-final",
+    "gate_id": "G-CAMPAIGN",
+    "requirement": "VV-004-006",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-CAMPAIGN.log",
+    "evidence_hash_reason": "0744a0307108c49b8651932d4fe5bff9fc355b6c006d0f3646bc379431abfb39",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "run",
+      "python",
+      "scripts/reconcile_campaign.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:22:12.748773+00:00",
+    "task": "publication-final",
+    "gate_id": "G-SKILL",
+    "requirement": "R_PACKAGE",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-SKILL.log",
+    "evidence_hash_reason": "6cf9e7f0d34ccd36dbd28f270cd28dd04277b2e1516bd4333ce7bb501d7b18d4",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "run",
+      "python",
+      "C:\\Users\\charl\\.codex\\skills\\.system\\skill-creator\\scripts\\quick_validate.py",
+      "."
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:22:12.976161+00:00",
+    "task": "publication-final",
+    "gate_id": "G-COVERAGE",
+    "requirement": "VV-002",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-COVERAGE.log",
+    "evidence_hash_reason": "73a9023b0c85241e294d8e8704a23954a262111a897f93b87b11677bc04e0ed6",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "run",
+      "python",
+      "scripts/check_schema.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:22:13.331749+00:00",
+    "task": "publication-final",
+    "gate_id": "G-PACKAGE",
+    "requirement": "R_PACKAGE",
+    "status": "PASS",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-PACKAGE.log",
+    "evidence_hash_reason": "2fb4793d17f38cf44106370fb8a108a32cd86a6e3d680bb783e8c0f1a8a07fe3",
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-m",
+      "uv",
+      "build"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-01T04:22:15.139223+00:00",
+    "task": "publication-final",
+    "gate_id": "G-ASSURANCE",
+    "requirement": "MA-scope-bound-evaluation",
+    "status": "PASS",
+    "exit_code": 0,
+    "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+    "evidence_ref": "evidence/publication/run-20261201T042143Z/G-ASSURANCE.log",
+    "evidence_hash_reason": "04659a20faa8265b88d40c1029158e66ce103eb253d6f0b13a3fa33b89d5b53c",
+    "method": "native API at f705066a16d06fc7a6a3317def466469ec824814"
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "hmt-rrca",
+  "baseline_version": "65840a0185e02ba2eac7f7d0c5c185f83491c15277c4360c3bb74e2ee053b399",
+  "scope": "Three declared receiver cases from the implementation checkpoint; no whole-project or producer certification.",
+  "limitations": [
+    "Same-author supplied execution receipts; not independent attestation.",
+    "No deployed infrastructure, external collector qualification, or effect authority."
+  ],
+  "as_of": "2026-12-01T04:00:37.472404+00:00",
+  "environment_id": "windows-python314",
+  "claims": [
+    {
+      "id": "C_RECEIVER",
+      "statement": "The three named receiver tests pass on the recorded baseline.",
+      "code_refs": [
+        "src/hmt_rrca/server.py",
+        "src/hmt_rrca/cumulative.py"
+      ],
+      "scenarios": [
+        {
+          "id": "S_VALID",
+          "mode": "positive",
+          "description": "Valid contracts produce typed reports through actual stdio",
+          "expected": "PASS",
+          "blocking": true
+        },
+        {
+          "id": "S_REJECT",
+          "mode": "negative",
+          "description": "Stale and conflicting observations produce rejection findings",
+          "expected": "PASS",
+          "blocking": true
+        },
+        {
+          "id": "S_RECOVERY",
+          "mode": "regression",
+          "description": "Witnessed restoration closes repair while failed historical rows remain",
+          "expected": "PASS",
+          "blocking": true
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV_S_VALID",
+      "scenario_id": "S_VALID",
+      "source_ref": "evidence/runs/final-20261201T040007Z/pytest.xml#test_real_stdio",
+      "tool_id": "hmt-rrca",
+      "baseline_version": "65840a0185e02ba2eac7f7d0c5c185f83491c15277c4360c3bb74e2ee053b399",
+      "environment_id": "windows-python314",
+      "captured_at": "2026-12-01T04:00:34.775913+00:00",
+      "content": "{\"actual\":\"PASS\",\"case_id\":\"tests.test_protocol::test_real_stdio\",\"method\":\"executed\",\"producer\":\"pytest-junit-receipt\",\"run_id\":\"RRCA_final\",\"scenario_id\":\"S_VALID\"}",
+      "sha256": "e7120f14d48db3c6358714e7375aac3c889a9f0056cfef10d9a8e9a342cfbd27"
+    },
+    {
+      "id": "EV_S_REJECT",
+      "scenario_id": "S_REJECT",
+      "source_ref": "evidence/runs/final-20261201T040007Z/pytest.xml#test_real_rejection_receipts",
+      "tool_id": "hmt-rrca",
+      "baseline_version": "65840a0185e02ba2eac7f7d0c5c185f83491c15277c4360c3bb74e2ee053b399",
+      "environment_id": "windows-python314",
+      "captured_at": "2026-12-01T04:00:34.775913+00:00",
+      "content": "{\"actual\":\"PASS\",\"case_id\":\"tests.test_protocol::test_real_rejection_receipts\",\"method\":\"executed\",\"producer\":\"pytest-junit-receipt\",\"run_id\":\"RRCA_final\",\"scenario_id\":\"S_REJECT\"}",
+      "sha256": "f71b3e4dc77f92b21ed01d3c810a844993cbd7f3be5c7c531c61ad45ee68ea4b"
+    },
+    {
+      "id": "EV_S_RECOVERY",
+      "scenario_id": "S_RECOVERY",
+      "source_ref": "evidence/runs/final-20261201T040007Z/pytest.xml#test_witnessed_regression_then_restoration",
+      "tool_id": "hmt-rrca",
+      "baseline_version": "65840a0185e02ba2eac7f7d0c5c185f83491c15277c4360c3bb74e2ee053b399",
+      "environment_id": "windows-python314",
+      "captured_at": "2026-12-01T04:00:34.775913+00:00",
+      "content": "{\"actual\":\"PASS\",\"case_id\":\"tests.test_recovery::test_witnessed_regression_then_restoration\",\"method\":\"executed\",\"producer\":\"pytest-junit-receipt\",\"run_id\":\"RRCA_final\",\"scenario_id\":\"S_RECOVERY\"}",
+      "sha256": "6751bdcfc5cefd65b5a39325265760ac47fba5a0304efe139ed5fd02c0c1d5ff"
+    }
+  ]
+}

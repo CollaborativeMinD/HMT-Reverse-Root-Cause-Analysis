@@ -1,0 +1,10 @@
+{
+  "file": "evidence.py",
+  "before": "digest(e.content) != e.sha256",
+  "after": "False",
+  "test": "tests/test_evidence.py::test_invalid_witnesses",
+  "baseline_sha256": "2eccb77097651d54b88cbb6288c30ba494839e44081367959f37dbdb8a5a8280",
+  "exit_code": 1,
+  "stdout": "F....                                                                    [100%]\n================================== FAILURES ===================================\n_ test_invalid_witnesses[sha256-0000000000000000000000000000000000000000000000000000000000000000-HASH_MISMATCH] _\n\nraw = {'contract': {'incident_id': 'I_epoch', 'scope': 'Synthetic sequential receiver', 'environment': 'fixture', 'as_of': '2026-12-01T03:49:37.912972+00:00', ...}}\nfield = 'sha256'\nvalue = '0000000000000000000000000000000000000000000000000000000000000000'\nreason = 'HASH_MISMATCH'\n\n    @pytest.mark.parametrize(\"field,value,reason\", [\n        (\"sha256\", \"0\" * 64, \"HASH_MISMATCH\"),\n        (\"environment\", \"different\", \"CONTEXT_MISMATCH\"),\n        (\"baseline\", \"different\", \"CONTEXT_MISMATCH\"),\n        (\"captured_at\", \"2000-01-01T00:00:00Z\", \"OUTSIDE_TIME_WINDOW\"),\n        (\"captured_at\", \"2099-01-01T00:00:00Z\", \"OUTSIDE_TIME_WINDOW\"),\n    ])\n    def test_invalid_witnesses(raw, field, value, reason):\n        raw[\"contract\"][\"evidence\"][0][field] = value\n        result = dispatch(\"verify_repair\", raw).structuredContent\n>       assert reason in {f[\"code\"] for f in result[\"findings\"]}\nE       AssertionError: assert 'HASH_MISMATCH' in set()\n\ntests\\test_evidence.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_evidence.py::test_invalid_witnesses[sha256-0000000000000000000000000000000000000000000000000000000000000000-HASH_MISMATCH]\n1 failed, 4 passed in 0.45s\n",
+  "stderr": ""
+}

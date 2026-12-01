@@ -1,0 +1,10 @@
+{
+  "file": "engine.py",
+  "before": "r.expected_epoch != r.observed_epoch",
+  "after": "False",
+  "test": "tests/test_engine.py::test_verified_repair_and_replay",
+  "baseline_sha256": "ac4900966517a8927ff72980365559ed5945c44f8fdd6e4e3be9186d1e6a6e35",
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_______________________ test_verified_repair_and_replay _______________________\n\nraw = {'contract': {'incident_id': 'I_epoch', 'scope': 'Synthetic sequential receiver', 'environment': 'fixture', 'as_of': '2026-12-01T03:49:37.912972+00:00', ...}}\n\n    def test_verified_repair_and_replay(raw):\n        result = run(raw)\n        assert result[\"verified_repair\"] and not result[\"admission_authorized\"]\n        assert result == run(raw)\n        raw[\"contract\"][\"repair\"][\"observed_epoch\"] = 3\n>       assert \"REPAIR_AUTHORITY_UNSATISFIED\" in codes(raw)\nE       AssertionError: assert 'REPAIR_AUTHORITY_UNSATISFIED' in set()\nE        +  where set() = codes({'contract': {'incident_id': 'I_epoch', 'scope': 'Synthetic sequential receiver', 'environment': 'fixture', 'as_of': '2026-12-01T03:49:37.912972+00:00', ...}})\n\ntests\\test_engine.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_engine.py::test_verified_repair_and_replay - AssertionError...\n1 failed in 0.06s\n",
+  "stderr": ""
+}

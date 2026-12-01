@@ -1,0 +1,10 @@
+{
+  "file": "cumulative.py",
+  "before": "(status == \"MISSING\" or (task == c.tasks[-1] and status != \"PASS\"))",
+  "after": "status != \"PASS\"",
+  "test": "tests/test_recovery.py::test_witnessed_regression_then_restoration",
+  "baseline_sha256": "915749b9aed6bd2f5f1b58c9850674ab64a6c1fbd7f4e4570bb09546c0301b83",
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_________________ test_witnessed_regression_then_restoration __________________\n\nraw = {'contract': {'incident_id': 'I_epoch', 'scope': 'Synthetic sequential receiver', 'environment': 'fixture', 'as_of': '2026-12-01T03:49:39.912972+00:00', ...}}\n\n    def test_witnessed_regression_then_restoration(raw):\n        c = raw[\"contract\"]\n        extend(c, 2, fail=True)\n        failed = dispatch(\"verify_repair\", raw).structuredContent\n        assert not failed[\"verified_repair\"]\n        extend(c, 3)\n        restored = dispatch(\"verify_repair\", raw).structuredContent\n>       assert restored[\"verified_repair\"]\nE       assert False\n\ntests\\test_recovery.py:33: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_recovery.py::test_witnessed_regression_then_restoration - a...\n1 failed in 0.45s\n",
+  "stderr": ""
+}

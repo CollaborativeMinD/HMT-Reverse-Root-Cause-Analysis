@@ -1,0 +1,20 @@
+{
+  "baseline": "942a0a4f5a27b223c617447563574437d029f8b7ce57861eb4de1b3dd56a8135",
+  "run": "evidence/publication/run-20261201T042143Z",
+  "gates": 10,
+  "tests": 91,
+  "installed_package": {
+    "wheel": "hmt_rrca-0.1.0-py3-none-any.whl",
+    "sha256": "fbb57f9393610e02b08e02eec73314f367d20a5f0ce09a63c43aca8c58a501e6",
+    "scope": "fresh venv outside source checkout",
+    "tests": "..............                                                           [100%]\n14 passed in 7.84s",
+    "skill_resources_match": true,
+    "status": "PASS"
+  },
+  "branches": {
+    "covered": 145,
+    "total": 154
+  },
+  "qualified_scope": "local Windows/Python 3.14 receiver and installed wheel; hosted CI separate",
+  "original_qualification": "evidence/qualification.json"
+}

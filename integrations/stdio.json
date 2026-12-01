@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "hmt-rrca": {"command": "hmt-rrca-mcp", "args": []}
+  }
+}

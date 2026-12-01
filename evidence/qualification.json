@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0",
+  "recorded_at": "2026-12-01T04:04:03.119577+00:00",
+  "source_baseline": "65840a0185e02ba2eac7f7d0c5c185f83491c15277c4360c3bb74e2ee053b399",
+  "final_run": "evidence/runs/final-20261201T040007Z",
+  "final_gates": 10,
+  "tests": 91,
+  "installed_wheel_tests": 14,
+  "mutants_killed": 4,
+  "covered_branches": 145,
+  "total_branches": 154,
+  "branch_percent": 94.15584415584415,
+  "candidate_space": {
+    "total": 32,
+    "passed": 24,
+    "not_applicable": 8
+  },
+  "ledger_rows": {
+    "cumulative_gate_ledger": 20,
+    "reverse_rca_ledger": 31
+  },
+  "wheel": {
+    "wheel": "hmt_rrca-0.1.0-py3-none-any.whl",
+    "sha256": "c82410858c013ec9250622d92d8025939efc96cd9b652220084485bef03965aa",
+    "scope": "fresh venv outside source checkout",
+    "tests": "..............                                                           [100%]\n14 passed in 7.55s",
+    "skill_resources_match": true,
+    "status": "PASS"
+  },
+  "native_assurance": {
+    "disposition": "STABLE_AS_IS",
+    "scope": "three named receiver cases",
+    "admission_authorized": false
+  },
+  "limits": [
+    "Windows/Python 3.14 only; no signed-in host, deployment, or upstream producer qualification.",
+    "Submitted-record consistency, not producer authentication or security certification.",
+    "Original pre-build tracer JSON unavailable; pass retained in session record, later receipts append-only."
+  ],
+  "public_release": false
+}

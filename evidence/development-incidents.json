@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-12-01T03:54:50.392115+00:00",
+  "method": "retrospective record of actual session tool observations and code review; original timestamps not reconstructed",
+  "incidents": [
+    {
+      "id": "BUILD-001",
+      "observed": "Editable build failed because forced SKILL.md resource did not yet exist.",
+      "correction": "Created required skill before packaging.",
+      "regression": "test_installed_wheel",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "COVERAGE-001",
+      "observed": "Early 26-test build had 73.76 percent combined coverage; not accepted as qualification.",
+      "correction": "Expanded actual CLI, protocol, negative and boundary tests.",
+      "regression": "evidence/coverage.json",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "SQLITE-001",
+      "observed": "Python reported an unclosed SQLite connection during export tests.",
+      "correction": "Use closing plus transaction context.",
+      "regression": "test_cli_exports_and_preserves",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "COVERAGE-002",
+      "observed": "Mutant source copies entered module-name coverage; 46 tests passed but measured coverage was about 69.95 percent.",
+      "correction": "Measure governed source paths, excluding disposable mutant copies.",
+      "regression": "pyproject.toml; evidence/coverage.json",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "PACKAGE-001",
+      "observed": "Editable checkout install-skill raised FileNotFoundError for package data.",
+      "correction": "Resolve explicit checkout resources when wheel resources are absent; test both paths.",
+      "regression": "test_cli_skill_install; evidence/installed-package.json",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "ORACLE-001",
+      "observed": "Review found example expectations derived from observed results.",
+      "correction": "Use fixed oracle and inject a wrong fixture result to ensure review fails.",
+      "regression": "test_example_builder",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "REGEX-001",
+      "observed": "Positive fixture A_b-1.2:3 violated the pre-existing ASCII grammar.",
+      "correction": "Use valid A_b-123 positive; retain original spelling in negative suite.",
+      "regression": "test_identifier_rejection",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "SKILL-001",
+      "observed": "External skill validator lacked its yaml dependency.",
+      "correction": "Declare PyYAML in dev dependency group and lock it.",
+      "regression": "G-SKILL",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "TRACER-001",
+      "observed": "Tests rewrote the latest tracer JSON and example; original pre-build JSON was not archived. The pre-build pass was observed in the session before construction.",
+      "correction": "Append immutable tracer receipts; execute generated examples in temporary test directories. Original initial timestamp remains unavailable.",
+      "regression": "evidence/tracer-runs; test_script_entrypoints",
+      "original_raw_log_available": false
+    },
+    {
+      "id": "RECOVERY-001",
+      "observed": "Review found historical witnessed failure permanently blocked closure even after full restoration.",
+      "correction": "Retain failed rows; allow current passing recovery; keep missing historical mandatory reruns unresolved.",
+      "regression": "test_witnessed_regression_then_restoration; evidence/mutations",
+      "original_raw_log_available": true
+    }
+  ]
+}

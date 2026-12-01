@@ -1,0 +1,34 @@
+{
+  "gate_id": "G-TRACER",
+  "requirement": "RRCA-TRACER-001",
+  "timestamp": "2026-12-01T03:55:36.212595+00:00",
+  "method": "executed",
+  "scope": "Synthetic sequential epoch admission; no concurrent or hardware claim",
+  "model": "effect requires nonterminal state, matching epoch, and reconciled recovery",
+  "falsifier": "stale operation commits after guard restoration",
+  "competing_explanation": "all operations are denied; defeated by matched control",
+  "source": "local fixture owned by implementer; independent authenticity not established",
+  "actual": {
+    "stale_before": "effect_committed",
+    "stale_after": "denied_stale",
+    "matched_control": "effect_committed",
+    "guard_deleted": "effect_committed",
+    "guard_restored": "denied_stale",
+    "alternate_path": "denied_terminal",
+    "premature_recovery": "denied_recovery",
+    "reconciled_recovery": "effect_committed"
+  },
+  "expected": {
+    "stale_before": "effect_committed",
+    "stale_after": "denied_stale",
+    "matched_control": "effect_committed",
+    "guard_deleted": "effect_committed",
+    "guard_restored": "denied_stale",
+    "alternate_path": "denied_terminal",
+    "premature_recovery": "denied_recovery",
+    "reconciled_recovery": "effect_committed"
+  },
+  "status": "PASS",
+  "fixture_sha256": "65fe4bb1786b9ddcd762185585afc676a831482f1fd0f2e0bd572356d3b94989",
+  "proceed_basis": "Finite observed behaviors support building the record evaluator"
+}

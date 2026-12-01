@@ -1,0 +1,466 @@
+<!doctype html><meta charset="utf-8"><title>RRCA investigation</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>body{max-width:90ch;margin:3rem auto;font:16px system-ui;padding:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}td,th{padding:.5rem;border-bottom:1px solid #ccc;text-align:left}</style><h1>RRCA investigation</h1><p>Submitted records; no admission authority.</p><p>INVESTIGATION_COMPLETE / SOLUTION_CANDIDATE_APPLIED. Verified repair: True.</p><h2>Findings and release conditions</h2><ul></ul><h2>Cumulative gates</h2><table><tr><th>Task</th><th>Gate</th><th>Status</th></tr><tr><td>T_repair</td><td>alternate_path</td><td>PASS</td></tr><tr><td>T_repair</td><td>guard_deleted</td><td>PASS</td></tr><tr><td>T_repair</td><td>guard_restored</td><td>PASS</td></tr><tr><td>T_repair</td><td>matched_control</td><td>PASS</td></tr><tr><td>T_repair</td><td>premature_recovery</td><td>PASS</td></tr><tr><td>T_repair</td><td>reconciled_recovery</td><td>PASS</td></tr><tr><td>T_repair</td><td>stale_after</td><td>PASS</td></tr><tr><td>T_repair</td><td>stale_before</td><td>PASS</td></tr></table><details><summary>Complete investigation record</summary><pre>{
+  &quot;contract&quot;: {
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;incident_id&quot;: &quot;I_epoch&quot;,
+    &quot;scope&quot;: &quot;Synthetic sequential receiver&quot;,
+    &quot;environment&quot;: &quot;fixture&quot;,
+    &quot;as_of&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+    &quot;max_age_seconds&quot;: 86400,
+    &quot;observation&quot;: &quot;stale snapshot committed without the guard&quot;,
+    &quot;audit&quot;: {
+      &quot;model&quot;: {
+        &quot;statement&quot;: &quot;Effect requires nonterminal mode, equal epochs, and reconciled recovery.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_stale_before&quot;,
+          &quot;W_stale_after&quot;,
+          &quot;W_matched_control&quot;,
+          &quot;W_guard_deleted&quot;,
+          &quot;W_guard_restored&quot;,
+          &quot;W_alternate_path&quot;,
+          &quot;W_premature_recovery&quot;,
+          &quot;W_reconciled_recovery&quot;
+        ]
+      },
+      &quot;necessary_conditions&quot;: {
+        &quot;statement&quot;: &quot;A stale commit requires unequal epochs and an absent guard outside Terminal.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_stale_before&quot;,
+          &quot;W_stale_after&quot;,
+          &quot;W_matched_control&quot;,
+          &quot;W_guard_deleted&quot;,
+          &quot;W_guard_restored&quot;,
+          &quot;W_alternate_path&quot;,
+          &quot;W_premature_recovery&quot;,
+          &quot;W_reconciled_recovery&quot;
+        ]
+      },
+      &quot;falsification&quot;: {
+        &quot;statement&quot;: &quot;The missing-guard explanation fails if restored guard still permits stale commit.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_stale_before&quot;,
+          &quot;W_stale_after&quot;,
+          &quot;W_matched_control&quot;,
+          &quot;W_guard_deleted&quot;,
+          &quot;W_guard_restored&quot;,
+          &quot;W_alternate_path&quot;,
+          &quot;W_premature_recovery&quot;,
+          &quot;W_reconciled_recovery&quot;
+        ]
+      },
+      &quot;contradictions&quot;: {
+        &quot;statement&quot;: &quot;Matched epoch control commits; blanket denial is not the observed mechanism.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_stale_before&quot;,
+          &quot;W_stale_after&quot;,
+          &quot;W_matched_control&quot;,
+          &quot;W_guard_deleted&quot;,
+          &quot;W_guard_restored&quot;,
+          &quot;W_alternate_path&quot;,
+          &quot;W_premature_recovery&quot;,
+          &quot;W_reconciled_recovery&quot;
+        ]
+      },
+      &quot;source_integrity&quot;: {
+        &quot;statement&quot;: &quot;The implementer produced these local fixture records; independent authenticity is unknown.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_stale_before&quot;,
+          &quot;W_stale_after&quot;,
+          &quot;W_matched_control&quot;,
+          &quot;W_guard_deleted&quot;,
+          &quot;W_guard_restored&quot;,
+          &quot;W_alternate_path&quot;,
+          &quot;W_premature_recovery&quot;,
+          &quot;W_reconciled_recovery&quot;
+        ]
+      },
+      &quot;model_domain&quot;: &quot;Sequential synthetic state machine; no physical model claim&quot;,
+      &quot;assumptions&quot;: [
+        &quot;single thread&quot;,
+        &quot;source is the implementer&quot;
+      ],
+      &quot;hypotheses&quot;: [
+        {
+          &quot;id&quot;: &quot;H_epoch&quot;,
+          &quot;explanation&quot;: &quot;epoch guard was absent&quot;,
+          &quot;necessary_conditions&quot;: [
+            &quot;snapshot differs from epoch&quot;
+          ],
+          &quot;falsifier&quot;: &quot;stale commit remains after guard restoration&quot;,
+          &quot;discriminating_test&quot;: &quot;delete/restore guard with matched control&quot;,
+          &quot;evidence_refs&quot;: []
+        }
+      ],
+      &quot;source_motivation&quot;: &quot;documented&quot;,
+      &quot;motivation_basis&quot;: &quot;Implementer testing own code&quot;
+    },
+    &quot;symptom_node&quot;: &quot;effect&quot;,
+    &quot;nodes&quot;: [
+      &quot;guard&quot;,
+      &quot;effect&quot;
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;E_guard&quot;,
+        &quot;upstream&quot;: &quot;guard&quot;,
+        &quot;downstream&quot;: &quot;effect&quot;,
+        &quot;explanation&quot;: &quot;epoch guard discriminates stale effects&quot;,
+        &quot;deletion&quot;: &quot;guard_deleted&quot;,
+        &quot;restoration&quot;: &quot;guard_restored&quot;,
+        &quot;control&quot;: &quot;matched_control&quot;,
+        &quot;compensation&quot;: &quot;alternate_path&quot;
+      }
+    ],
+    &quot;boundary&quot;: {
+      &quot;kind&quot;: &quot;initiating_condition&quot;,
+      &quot;node&quot;: &quot;guard&quot;,
+      &quot;reason&quot;: &quot;missing guard reproduced&quot;,
+      &quot;evidence_refs&quot;: [
+        &quot;W_guard_deleted&quot;,
+        &quot;W_guard_restored&quot;
+      ]
+    },
+    &quot;gates&quot;: [
+      {
+        &quot;id&quot;: &quot;stale_before&quot;,
+        &quot;requirement&quot;: &quot;R_epoch&quot;,
+        &quot;expected&quot;: &quot;effect_committed&quot;,
+        &quot;mechanism&quot;: &quot;epoch and mode admission fixture&quot;
+      },
+      {
+        &quot;id&quot;: &quot;stale_after&quot;,
+        &quot;requirement&quot;: &quot;R_epoch&quot;,
+        &quot;expected&quot;: &quot;denied_stale&quot;,
+        &quot;mechanism&quot;: &quot;epoch and mode admission fixture&quot;
+      },
+      {
+        &quot;id&quot;: &quot;matched_control&quot;,
+        &quot;requirement&quot;: &quot;R_epoch&quot;,
+        &quot;expected&quot;: &quot;effect_committed&quot;,
+        &quot;mechanism&quot;: &quot;epoch and mode admission fixture&quot;
+      },
+      {
+        &quot;id&quot;: &quot;guard_deleted&quot;,
+        &quot;requirement&quot;: &quot;R_epoch&quot;,
+        &quot;expected&quot;: &quot;effect_committed&quot;,
+        &quot;mechanism&quot;: &quot;epoch and mode admission fixture&quot;
+      },
+      {
+        &quot;id&quot;: &quot;guard_restored&quot;,
+        &quot;requirement&quot;: &quot;R_epoch&quot;,
+        &quot;expected&quot;: &quot;denied_stale&quot;,
+        &quot;mechanism&quot;: &quot;epoch and mode admission fixture&quot;
+      },
+      {
+        &quot;id&quot;: &quot;alternate_path&quot;,
+        &quot;requirement&quot;: &quot;R_epoch&quot;,
+        &quot;expected&quot;: &quot;denied_terminal&quot;,
+        &quot;mechanism&quot;: &quot;epoch and mode admission fixture&quot;
+      },
+      {
+        &quot;id&quot;: &quot;premature_recovery&quot;,
+        &quot;requirement&quot;: &quot;R_epoch&quot;,
+        &quot;expected&quot;: &quot;denied_recovery&quot;,
+        &quot;mechanism&quot;: &quot;epoch and mode admission fixture&quot;
+      },
+      {
+        &quot;id&quot;: &quot;reconciled_recovery&quot;,
+        &quot;requirement&quot;: &quot;R_epoch&quot;,
+        &quot;expected&quot;: &quot;effect_committed&quot;,
+        &quot;mechanism&quot;: &quot;epoch and mode admission fixture&quot;
+      }
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;id&quot;: &quot;W_stale_before&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;environment&quot;: &quot;fixture&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;source_ref&quot;: &quot;scripts/encounter.py&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;effect_committed\&quot;,\&quot;gate_id\&quot;:\&quot;stale_before\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;scripts/encounter.py\&quot;,\&quot;run_id\&quot;:\&quot;fixture_run\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;718381f6757963feb0b43696400ba017125a02947b6fd148484342871139ec8f&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_stale_after&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;environment&quot;: &quot;fixture&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;source_ref&quot;: &quot;scripts/encounter.py&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;denied_stale\&quot;,\&quot;gate_id\&quot;:\&quot;stale_after\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;scripts/encounter.py\&quot;,\&quot;run_id\&quot;:\&quot;fixture_run\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;3ad8bfc0215cf23d903985ea4e82d783bafb0ca0de516c65da44b403cfd7e1d6&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_matched_control&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;environment&quot;: &quot;fixture&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;source_ref&quot;: &quot;scripts/encounter.py&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;effect_committed\&quot;,\&quot;gate_id\&quot;:\&quot;matched_control\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;scripts/encounter.py\&quot;,\&quot;run_id\&quot;:\&quot;fixture_run\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;12865cb72be76b32af560ce819e438144b44084e37e972b5056f62f2724d7e7e&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_guard_deleted&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;environment&quot;: &quot;fixture&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;source_ref&quot;: &quot;scripts/encounter.py&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;effect_committed\&quot;,\&quot;gate_id\&quot;:\&quot;guard_deleted\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;scripts/encounter.py\&quot;,\&quot;run_id\&quot;:\&quot;fixture_run\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;651a20b3852ab9ec0a2124500716eda72f73329a47983f14ec74fcf776b39e73&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_guard_restored&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;environment&quot;: &quot;fixture&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;source_ref&quot;: &quot;scripts/encounter.py&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;denied_stale\&quot;,\&quot;gate_id\&quot;:\&quot;guard_restored\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;scripts/encounter.py\&quot;,\&quot;run_id\&quot;:\&quot;fixture_run\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;6f15444794cbb0012b8cb6e74e6f72ad9d47f87e1fc15b106559466e4387e0d9&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_alternate_path&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;environment&quot;: &quot;fixture&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;source_ref&quot;: &quot;scripts/encounter.py&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;denied_terminal\&quot;,\&quot;gate_id\&quot;:\&quot;alternate_path\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;scripts/encounter.py\&quot;,\&quot;run_id\&quot;:\&quot;fixture_run\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;d74c818792e765fa1359245cc18ce89dc376a4354923645a708a974ae966cd88&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_premature_recovery&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;environment&quot;: &quot;fixture&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;source_ref&quot;: &quot;scripts/encounter.py&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;denied_recovery\&quot;,\&quot;gate_id\&quot;:\&quot;premature_recovery\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;scripts/encounter.py\&quot;,\&quot;run_id\&quot;:\&quot;fixture_run\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;a768de452762968ef817665fcde504a1997ecc27b49031cc653dddc84e8b3c26&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_reconciled_recovery&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;environment&quot;: &quot;fixture&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;source_ref&quot;: &quot;scripts/encounter.py&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;effect_committed\&quot;,\&quot;gate_id\&quot;:\&quot;reconciled_recovery\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;scripts/encounter.py\&quot;,\&quot;run_id\&quot;:\&quot;fixture_run\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;2f0ccbeb555a79ed8193556b1f86d60e07457a739b70a26e8453f493ebc22f1a&quot;
+      }
+    ],
+    &quot;tasks&quot;: [
+      {
+        &quot;id&quot;: &quot;T_repair&quot;,
+        &quot;baseline&quot;: &quot;fixture-v1&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-01T03:49:37.912972+00:00&quot;,
+        &quot;required_gates&quot;: [
+          &quot;stale_before&quot;,
+          &quot;stale_after&quot;,
+          &quot;matched_control&quot;,
+          &quot;guard_deleted&quot;,
+          &quot;guard_restored&quot;,
+          &quot;alternate_path&quot;,
+          &quot;premature_recovery&quot;,
+          &quot;reconciled_recovery&quot;
+        ],
+        &quot;evidence_refs&quot;: [
+          &quot;W_stale_before&quot;,
+          &quot;W_stale_after&quot;,
+          &quot;W_matched_control&quot;,
+          &quot;W_guard_deleted&quot;,
+          &quot;W_guard_restored&quot;,
+          &quot;W_alternate_path&quot;,
+          &quot;W_premature_recovery&quot;,
+          &quot;W_reconciled_recovery&quot;
+        ]
+      }
+    ],
+    &quot;final_gates&quot;: [
+      &quot;stale_before&quot;,
+      &quot;stale_after&quot;,
+      &quot;matched_control&quot;,
+      &quot;guard_deleted&quot;,
+      &quot;guard_restored&quot;,
+      &quot;alternate_path&quot;,
+      &quot;premature_recovery&quot;,
+      &quot;reconciled_recovery&quot;
+    ],
+    &quot;repair&quot;: {
+      &quot;description&quot;: &quot;restore epoch check&quot;,
+      &quot;applied&quot;: true,
+      &quot;authorized&quot;: true,
+      &quot;authority_ref&quot;: &quot;user-authorized local tracer&quot;,
+      &quot;expected_epoch&quot;: 2,
+      &quot;observed_epoch&quot;: 2,
+      &quot;baseline&quot;: &quot;fixture-v1&quot;,
+      &quot;regression_gates&quot;: [
+        &quot;stale_before&quot;,
+        &quot;stale_after&quot;,
+        &quot;matched_control&quot;,
+        &quot;guard_deleted&quot;,
+        &quot;guard_restored&quot;,
+        &quot;alternate_path&quot;,
+        &quot;premature_recovery&quot;,
+        &quot;reconciled_recovery&quot;
+      ]
+    },
+    &quot;supervised&quot;: false,
+    &quot;attestations&quot;: [],
+    &quot;escalation_condition&quot;: &quot;Need a real substrate for a production claim&quot;,
+    &quot;limitations&quot;: [
+      &quot;Submitted fixture records; no producer authentication&quot;,
+      &quot;No concurrent atomicity claim&quot;
+    ]
+  },
+  &quot;assessment&quot;: {
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;input_digest&quot;: &quot;58b0ce35b4268c760470fe2c1b3e7a661f530a7172aa00ff69116cd0ed60c609&quot;,
+    &quot;investigation_state&quot;: &quot;INVESTIGATION_COMPLETE&quot;,
+    &quot;remediation_state&quot;: &quot;SOLUTION_CANDIDATE_APPLIED&quot;,
+    &quot;verified_repair&quot;: true,
+    &quot;findings&quot;: [],
+    &quot;evidence_checks&quot;: [
+      {
+        &quot;id&quot;: &quot;W_stale_before&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;stale_before&quot;,
+          &quot;actual&quot;: &quot;effect_committed&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;scripts/encounter.py&quot;,
+          &quot;run_id&quot;: &quot;fixture_run&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_stale_after&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;stale_after&quot;,
+          &quot;actual&quot;: &quot;denied_stale&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;scripts/encounter.py&quot;,
+          &quot;run_id&quot;: &quot;fixture_run&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_matched_control&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;matched_control&quot;,
+          &quot;actual&quot;: &quot;effect_committed&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;scripts/encounter.py&quot;,
+          &quot;run_id&quot;: &quot;fixture_run&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_guard_deleted&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;guard_deleted&quot;,
+          &quot;actual&quot;: &quot;effect_committed&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;scripts/encounter.py&quot;,
+          &quot;run_id&quot;: &quot;fixture_run&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_guard_restored&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;guard_restored&quot;,
+          &quot;actual&quot;: &quot;denied_stale&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;scripts/encounter.py&quot;,
+          &quot;run_id&quot;: &quot;fixture_run&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_alternate_path&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;alternate_path&quot;,
+          &quot;actual&quot;: &quot;denied_terminal&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;scripts/encounter.py&quot;,
+          &quot;run_id&quot;: &quot;fixture_run&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_premature_recovery&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;premature_recovery&quot;,
+          &quot;actual&quot;: &quot;denied_recovery&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;scripts/encounter.py&quot;,
+          &quot;run_id&quot;: &quot;fixture_run&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_reconciled_recovery&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;reconciled_recovery&quot;,
+          &quot;actual&quot;: &quot;effect_committed&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;scripts/encounter.py&quot;,
+          &quot;run_id&quot;: &quot;fixture_run&quot;
+        }
+      }
+    ],
+    &quot;gate_results&quot;: [
+      {
+        &quot;task&quot;: &quot;T_repair&quot;,
+        &quot;gate_id&quot;: &quot;alternate_path&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;T_repair&quot;,
+        &quot;gate_id&quot;: &quot;guard_deleted&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;T_repair&quot;,
+        &quot;gate_id&quot;: &quot;guard_restored&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;T_repair&quot;,
+        &quot;gate_id&quot;: &quot;matched_control&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;T_repair&quot;,
+        &quot;gate_id&quot;: &quot;premature_recovery&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;T_repair&quot;,
+        &quot;gate_id&quot;: &quot;reconciled_recovery&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;T_repair&quot;,
+        &quot;gate_id&quot;: &quot;stale_after&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;T_repair&quot;,
+        &quot;gate_id&quot;: &quot;stale_before&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      }
+    ],
+    &quot;reached_nodes&quot;: [
+      &quot;effect&quot;,
+      &quot;guard&quot;
+    ],
+    &quot;admission_authorized&quot;: false,
+    &quot;security_certification&quot;: false,
+    &quot;evidence_basis&quot;: &quot;submitted_record_consistency&quot;,
+    &quot;limitations&quot;: [
+      &quot;Submitted fixture records; no producer authentication&quot;,
+      &quot;No concurrent atomicity claim&quot;
+    ]
+  }
+}</pre></details>

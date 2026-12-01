@@ -1,0 +1,1 @@
+{"operation": "evaluate", "replays": 100, "elapsed_seconds": 0.015757999964989722, "limit_seconds": 10, "basis": "local responsiveness smoke bound, not a service SLO"}

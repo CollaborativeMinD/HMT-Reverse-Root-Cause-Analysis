@@ -1,0 +1,78 @@
+{
+  "recorded_at": "2026-12-01T03:54:50.392115+00:00",
+  "policies": [
+    {
+      "name": "Requirements_Engineering_Policy_v3.0.0.md",
+      "sha256": "aabab64b9d05af28e5c5b306097d21ae5969b7a7b5793573be038531c3f655d5",
+      "source": "user-supplied attachment; original text not redistributed"
+    },
+    {
+      "name": "Verification_and_Validation_Policy_v4.1.0.md",
+      "sha256": "806958aff9f793d49339fa1dba805803b0d4f3d06318b4736a1362204a3545e8",
+      "source": "user-supplied attachment; original text not redistributed"
+    },
+    {
+      "name": "PACE_T_Operations_Policy_v3.0.0.md",
+      "sha256": "859f62618c0021b5d1e3ec151bdb502da291a2509608eb40e22dffc656b8a6c8",
+      "source": "user-supplied attachment; original text not redistributed"
+    },
+    {
+      "name": "RRCA_Policy_v5.0.0.md",
+      "sha256": "d277c9de8830bfb6f49ddc685d2e50af4bae62c51f5e5c045fb0d99d9ab9923d",
+      "source": "user-supplied attachment; original text not redistributed"
+    },
+    {
+      "name": "Structural_Complexity_Policy_v3.0.0.md",
+      "sha256": "9bc2d3b3399f623cbe6675c930a25d70c9afddf5384c9ab945e9d7555103b4c3",
+      "source": "user-supplied attachment; original text not redistributed"
+    },
+    {
+      "name": "README.md",
+      "sha256": "1f5ad179f9939904ef2c2a527ae74b79fa0ba21c9add7ef6ba4297998c175638",
+      "source": "user-supplied attachment; original text not redistributed"
+    },
+    {
+      "name": "Runbook.md",
+      "sha256": "ba0da5097fa7002b13771837f1cc847f50870676618b173090b5a61f680f1bbc",
+      "source": "user-supplied attachment; original text not redistributed"
+    },
+    {
+      "name": "Agents.md",
+      "sha256": "ecdc4d64bb70f36df1eae0742cfc9a6a88549ce2b27537337e8eab2183f023dc",
+      "source": "user-supplied attachment; original text not redistributed"
+    },
+    {
+      "name": "Mission_Assurance_Policy_v1.0.0.md",
+      "sha256": "792fc31703099c02eed0a846c7df9f7b1a59510f68b3accdb00b22ca30947a79",
+      "source": "user-supplied attachment; original text not redistributed"
+    }
+  ],
+  "repositories": [
+    {
+      "repository": "https://github.com/CollaborativeMinD/HMT-Mission-Assurance",
+      "commit": "f705066a16d06fc7a6a3317def466469ec824814"
+    },
+    {
+      "repository": "https://github.com/CollaborativeMinD/Policy-as-Code-Agentic-Runtime",
+      "commit": "df5b01854f96add9c29fc381dcae72f28b3227e3"
+    },
+    {
+      "repository": "https://github.com/CollaborativeMinD/HMT-DevSecOPs-lib",
+      "commit": "9e0e559b792834f945653041221bcbc283f3293c"
+    }
+  ],
+  "validator": {
+    "name": "skill-creator/scripts/quick_validate.py",
+    "sha256": "6068513d924ed3559e186dfcdead7439129828dcf402167fd925c06dffbf2806"
+  },
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "python": "3.14.3",
+    "architecture": "AMD64"
+  },
+  "limitations": [
+    "Original policy machine schemas and release manifest were not supplied.",
+    "No independent producer authenticity or deployed operational qualification."
+  ]
+}

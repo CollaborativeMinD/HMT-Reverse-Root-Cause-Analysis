@@ -1,0 +1,884 @@
+[
+  {
+    "artifact": "src\\hmt_rrca\\audit.py",
+    "kind": "module",
+    "count": 35,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\base.py",
+    "kind": "module",
+    "count": 22,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\base.py:utc",
+    "kind": "function",
+    "count": 5,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\causal.py",
+    "kind": "module",
+    "count": 24,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\causal.py:path_review",
+    "kind": "function",
+    "count": 21,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\cli.py",
+    "kind": "module",
+    "count": 67,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\cli.py:install",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\cli.py:evaluate_file",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\cli.py:main",
+    "kind": "function",
+    "count": 21,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\codec.py",
+    "kind": "module",
+    "count": 33,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\codec.py:canonical",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\codec.py:digest",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\codec.py:unique",
+    "kind": "function",
+    "count": 7,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\codec.py:parse",
+    "kind": "function",
+    "count": 4,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\codec.py:reject_constant",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\contract.py",
+    "kind": "module",
+    "count": 45,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\contract.py:links",
+    "kind": "function",
+    "count": 6,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\cumulative.py",
+    "kind": "module",
+    "count": 45,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\cumulative.py:task_results",
+    "kind": "function",
+    "count": 21,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\cumulative.py:outcomes",
+    "kind": "function",
+    "count": 17,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\engine.py",
+    "kind": "module",
+    "count": 56,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\engine.py:audit_issues",
+    "kind": "function",
+    "count": 9,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\engine.py:repair_issues",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\engine.py:evaluate",
+    "kind": "function",
+    "count": 22,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\evidence.py",
+    "kind": "module",
+    "count": 34,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\evidence.py:inspect",
+    "kind": "function",
+    "count": 6,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\evidence.py:check",
+    "kind": "function",
+    "count": 17,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\findings.py",
+    "kind": "module",
+    "count": 30,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\findings.py:finding",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\ledger.py",
+    "kind": "module",
+    "count": 41,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\ledger.py:export",
+    "kind": "function",
+    "count": 19,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\ledger.py:checkpoints",
+    "kind": "function",
+    "count": 9,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\links.py",
+    "kind": "module",
+    "count": 58,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\links.py:subset",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\links.py:validate_links",
+    "kind": "function",
+    "count": 27,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\links.py:acyclic",
+    "kind": "function",
+    "count": 8,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\links.py:validate_tasks",
+    "kind": "function",
+    "count": 9,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\records.py",
+    "kind": "module",
+    "count": 85,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\records.py:time",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\reports.py",
+    "kind": "module",
+    "count": 32,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\reports.py:report",
+    "kind": "function",
+    "count": 24,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\results.py",
+    "kind": "module",
+    "count": 28,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\server.py",
+    "kind": "module",
+    "count": 70,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\server.py:error",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\server.py:dispatch",
+    "kind": "function",
+    "count": 14,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\server.py:create_server",
+    "kind": "function",
+    "count": 17,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\server.py:run",
+    "kind": "function",
+    "count": 4,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\server.py:main",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\server.py:list_tools",
+    "kind": "function",
+    "count": 7,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\server.py:call_tool",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "src\\hmt_rrca\\__init__.py",
+    "kind": "module",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\cases.py",
+    "kind": "module",
+    "count": 29,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\cases.py:input_for",
+    "kind": "function",
+    "count": 16,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\cases.py:assert_result",
+    "kind": "function",
+    "count": 6,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\conftest.py",
+    "kind": "module",
+    "count": 18,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\conftest.py:raw",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\conftest.py:contract",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_boundaries.py",
+    "kind": "module",
+    "count": 47,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_boundaries.py:test_fresh_cumulative_rerun",
+    "kind": "function",
+    "count": 20,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_boundaries.py:test_exact_rejection_boundaries",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_boundaries.py:test_explicit_clock_and_input_immutability",
+    "kind": "function",
+    "count": 7,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_build_tools.py",
+    "kind": "module",
+    "count": 67,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_build_tools.py:test_tracer_and_source_bounds",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_build_tools.py:test_example_builder",
+    "kind": "function",
+    "count": 9,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_build_tools.py:test_schema_script",
+    "kind": "function",
+    "count": 17,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_build_tools.py:test_script_entrypoints",
+    "kind": "function",
+    "count": 5,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_build_tools.py:test_cli_skill_install",
+    "kind": "function",
+    "count": 8,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_e2e.py",
+    "kind": "module",
+    "count": 22,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_e2e.py:test_candidate",
+    "kind": "function",
+    "count": 9,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_e2e.py:run",
+    "kind": "function",
+    "count": 7,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_integration.py",
+    "kind": "module",
+    "count": 11,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_integration.py:test_candidate",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_regex.py",
+    "kind": "module",
+    "count": 31,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_regex.py:test_candidate",
+    "kind": "function",
+    "count": 7,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_regex.py:test_identifier_boundary",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_regex.py:test_identifier_rejection",
+    "kind": "function",
+    "count": 4,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_unit.py",
+    "kind": "module",
+    "count": 14,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_campaign_unit.py:test_candidate",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_causal.py",
+    "kind": "module",
+    "count": 58,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_causal.py:result",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_causal.py:test_missing_edge_and_boundary",
+    "kind": "function",
+    "count": 7,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_causal.py:test_disconnected_and_cycle",
+    "kind": "function",
+    "count": 10,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_causal.py:test_cumulative_rerun_cannot_reuse_witness",
+    "kind": "function",
+    "count": 10,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_causal.py:test_supervision",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_cli.py",
+    "kind": "module",
+    "count": 52,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_cli.py:test_cli_exports_and_preserves",
+    "kind": "function",
+    "count": 14,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_cli.py:test_supervised_ledger",
+    "kind": "function",
+    "count": 7,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_cli.py:test_cli_process",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_contract.py",
+    "kind": "module",
+    "count": 32,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_contract.py:test_reject_invalid_contract",
+    "kind": "function",
+    "count": 5,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_contract.py:test_envelope_and_limits",
+    "kind": "function",
+    "count": 8,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_engine.py",
+    "kind": "module",
+    "count": 65,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_engine.py:run",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_engine.py:codes",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_engine.py:test_verified_repair_and_replay",
+    "kind": "function",
+    "count": 6,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_engine.py:test_missing_unknown_and_source_motive",
+    "kind": "function",
+    "count": 11,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_engine.py:test_escalation_complete_is_not_repair",
+    "kind": "function",
+    "count": 6,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_engine.py:test_repair_guards",
+    "kind": "function",
+    "count": 8,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_engine.py:test_conflict_never_erased",
+    "kind": "function",
+    "count": 13,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_evidence.py",
+    "kind": "module",
+    "count": 47,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_evidence.py:test_invalid_witnesses",
+    "kind": "function",
+    "count": 5,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_evidence.py:test_malformed_body",
+    "kind": "function",
+    "count": 5,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_evidence.py:test_semantic_body",
+    "kind": "function",
+    "count": 8,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_mutation.py",
+    "kind": "module",
+    "count": 55,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_mutation.py:test_guard_mutants_killed",
+    "kind": "function",
+    "count": 18,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_mutation.py:test_cumulative_oracle",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_performance.py",
+    "kind": "module",
+    "count": 17,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_performance.py:test_local_replay_timing",
+    "kind": "function",
+    "count": 10,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_protocol.py",
+    "kind": "module",
+    "count": 74,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_protocol.py:test_real_stdio",
+    "kind": "function",
+    "count": 22,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_protocol.py:test_real_rejection_receipts",
+    "kind": "function",
+    "count": 22,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_protocol.py:test_no_target_io_and_no_injection",
+    "kind": "function",
+    "count": 13,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_protocol.py:campaign",
+    "kind": "function",
+    "count": 20,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_protocol.py:campaign",
+    "kind": "function",
+    "count": 20,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_protocol.py:deny",
+    "kind": "function",
+    "count": 2,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_qualification_tools.py",
+    "kind": "module",
+    "count": 35,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_qualification_tools.py:test_installed_wheel",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_qualification_tools.py:test_command_failure",
+    "kind": "function",
+    "count": 3,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_qualification_tools.py:test_campaign_reconciliation",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_recovery.py",
+    "kind": "module",
+    "count": 37,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_recovery.py:extend",
+    "kind": "function",
+    "count": 15,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\test_recovery.py:test_witnessed_regression_then_restoration",
+    "kind": "function",
+    "count": 12,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "tests\\__init__.py",
+    "kind": "module",
+    "count": 1,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\build_example.py",
+    "kind": "module",
+    "count": 67,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\build_example.py:example",
+    "kind": "function",
+    "count": 42,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\build_example.py:make_evidence",
+    "kind": "function",
+    "count": 6,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\campaign.py",
+    "kind": "module",
+    "count": 52,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\campaign.py:populate",
+    "kind": "function",
+    "count": 15,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\campaign.py:candidates",
+    "kind": "function",
+    "count": 5,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\campaign.py:main",
+    "kind": "function",
+    "count": 10,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\check_schema.py",
+    "kind": "module",
+    "count": 26,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\check_schema.py:main",
+    "kind": "function",
+    "count": 11,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\check_structure.py",
+    "kind": "module",
+    "count": 32,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\check_structure.py:measure",
+    "kind": "function",
+    "count": 11,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\check_structure.py:classify",
+    "kind": "function",
+    "count": 4,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\encounter.py",
+    "kind": "module",
+    "count": 24,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\encounter.py:admit",
+    "kind": "function",
+    "count": 8,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\encounter.py:campaign",
+    "kind": "function",
+    "count": 11,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\oracle.py",
+    "kind": "module",
+    "count": 8,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\reconcile_campaign.py",
+    "kind": "module",
+    "count": 28,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\reconcile_campaign.py:reconcile",
+    "kind": "function",
+    "count": 13,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\tracer.py",
+    "kind": "module",
+    "count": 39,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\tracer.py:main",
+    "kind": "function",
+    "count": 24,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\verify_install.py",
+    "kind": "module",
+    "count": 53,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\verify_install.py:run",
+    "kind": "function",
+    "count": 6,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\verify_install.py:verify",
+    "kind": "function",
+    "count": 20,
+    "status": "NOMINAL"
+  },
+  {
+    "artifact": "scripts\\verify_install.py:main",
+    "kind": "function",
+    "count": 7,
+    "status": "NOMINAL"
+  }
+]

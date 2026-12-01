@@ -1,0 +1,10 @@
+{
+  "file": "cumulative.py",
+  "before": "obligations |= prior_passes | set(task.required_gates)",
+  "after": "obligations = set(task.required_gates)",
+  "test": "tests/test_mutation.py::test_cumulative_oracle",
+  "baseline_sha256": "915749b9aed6bd2f5f1b58c9850674ab64a6c1fbd7f4e4570bb09546c0301b83",
+  "exit_code": 1,
+  "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n___________________________ test_cumulative_oracle ____________________________\n\nraw = {'contract': {'incident_id': 'I_epoch', 'scope': 'Synthetic sequential receiver', 'environment': 'fixture', 'as_of': '2026-12-01T03:49:37.912972+00:00', ...}}\n\n    def test_cumulative_oracle(raw):\n        import copy\n    \n        from hmt_rrca.server import dispatch\n        c = raw[\"contract\"]\n        t = copy.deepcopy(c[\"tasks\"][0])\n        t.update(id=\"T_new\", required_gates=[], evidence_refs=[])\n        c[\"tasks\"].append(t)\n        c[\"final_gates\"] = []\n        result = dispatch(\"verify_repair\", raw).structuredContent\n        final = [r for r in result[\"gate_results\"] if r[\"task\"] == \"T_new\"]\n>       assert len(final) == len(c[\"gates\"])\nE       AssertionError: assert 0 == 8\nE        +  where 0 = len([])\nE        +  and   8 = len([{'id': 'stale_before', 'requirement': 'R_epoch', 'expected': 'effect_committed', 'mechanism': 'epoch and mode admissi..._path', 'requirement': 'R_epoch', 'expected': 'denied_terminal', 'mechanism': 'epoch and mode admission fixture'}, ...])\n\ntests\\test_mutation.py:55: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_mutation.py::test_cumulative_oracle - AssertionError: asser...\n1 failed in 0.42s\n",
+  "stderr": ""
+}

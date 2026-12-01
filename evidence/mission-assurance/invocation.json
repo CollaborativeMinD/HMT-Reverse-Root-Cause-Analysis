@@ -1,0 +1,6 @@
+{
+  "method": "native Python API: EvaluationContract.model_validate_json then emit_delta_report",
+  "reference_commit": "f705066a16d06fc7a6a3317def466469ec824814",
+  "input_junit_sha256": "135cac499608f394f320e1f2bcf2c6f5db630987430389ad9519e0dd8bfb57ca",
+  "baseline": "65840a0185e02ba2eac7f7d0c5c185f83491c15277c4360c3bb74e2ee053b399"
+}

@@ -1,0 +1,715 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "supported",
+            "unknown",
+            "contradicted"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement",
+        "state"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "Attestation": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Task Id",
+          "type": "string"
+        },
+        "supervisor": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Supervisor",
+          "type": "string"
+        },
+        "upstream_check": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Upstream Check",
+          "type": "string"
+        },
+        "authority_check": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Authority Check",
+          "type": "string"
+        },
+        "timing_check": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Timing Check",
+          "type": "string"
+        },
+        "downstream_check": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Downstream Check",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "task_id",
+        "supervisor",
+        "upstream_check",
+        "authority_check",
+        "timing_check",
+        "downstream_check",
+        "evidence_refs"
+      ],
+      "title": "Attestation",
+      "type": "object"
+    },
+    "Audit": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/Answer"
+        },
+        "necessary_conditions": {
+          "$ref": "#/$defs/Answer"
+        },
+        "falsification": {
+          "$ref": "#/$defs/Answer"
+        },
+        "contradictions": {
+          "$ref": "#/$defs/Answer"
+        },
+        "source_integrity": {
+          "$ref": "#/$defs/Answer"
+        },
+        "model_domain": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Model Domain",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "hypotheses": {
+          "items": {
+            "$ref": "#/$defs/Hypothesis"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "source_motivation": {
+          "enum": [
+            "documented",
+            "inferred",
+            "unknown"
+          ],
+          "title": "Source Motivation",
+          "type": "string"
+        },
+        "motivation_basis": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Motivation Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "necessary_conditions",
+        "falsification",
+        "contradictions",
+        "source_integrity",
+        "model_domain",
+        "assumptions",
+        "hypotheses",
+        "source_motivation",
+        "motivation_basis"
+      ],
+      "title": "Audit",
+      "type": "object"
+    },
+    "Boundary": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "initiating_condition",
+            "external_dependency",
+            "architecture",
+            "environment"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "node": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Node",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "node",
+        "reason",
+        "evidence_refs"
+      ],
+      "title": "Boundary",
+      "type": "object"
+    },
+    "Contract": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "incident_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "scope": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        },
+        "environment": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Environment",
+          "type": "string"
+        },
+        "as_of": {
+          "maxLength": 40,
+          "title": "As Of",
+          "type": "string"
+        },
+        "max_age_seconds": {
+          "default": 86400,
+          "maximum": 31536000,
+          "minimum": 1,
+          "title": "Max Age Seconds",
+          "type": "integer"
+        },
+        "observation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Observation",
+          "type": "string"
+        },
+        "audit": {
+          "$ref": "#/$defs/Audit"
+        },
+        "symptom_node": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Symptom Node",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "maxItems": 64,
+          "title": "Edges",
+          "type": "array"
+        },
+        "boundary": {
+          "$ref": "#/$defs/Boundary"
+        },
+        "gates": {
+          "items": {
+            "$ref": "#/$defs/Gate"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Gates",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 256,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/TaskBoundary"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Tasks",
+          "type": "array"
+        },
+        "final_gates": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Final Gates",
+          "type": "array"
+        },
+        "repair": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Repair"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "supervised": {
+          "default": false,
+          "title": "Supervised",
+          "type": "boolean"
+        },
+        "attestations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Attestation"
+          },
+          "maxItems": 32,
+          "title": "Attestations",
+          "type": "array"
+        },
+        "escalation_condition": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Escalation Condition",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "incident_id",
+        "scope",
+        "environment",
+        "as_of",
+        "observation",
+        "audit",
+        "symptom_node",
+        "nodes",
+        "edges",
+        "boundary",
+        "gates",
+        "evidence",
+        "tasks",
+        "final_gates",
+        "escalation_condition",
+        "limitations"
+      ],
+      "title": "Contract",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "upstream": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Upstream",
+          "type": "string"
+        },
+        "downstream": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Downstream",
+          "type": "string"
+        },
+        "explanation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "deletion": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Deletion",
+          "type": "string"
+        },
+        "restoration": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Restoration",
+          "type": "string"
+        },
+        "control": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Control",
+          "type": "string"
+        },
+        "compensation": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Compensation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "upstream",
+        "downstream",
+        "explanation",
+        "deletion",
+        "restoration",
+        "control",
+        "compensation"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "baseline": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Baseline",
+          "type": "string"
+        },
+        "environment": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Environment",
+          "type": "string"
+        },
+        "captured_at": {
+          "maxLength": 40,
+          "title": "Captured At",
+          "type": "string"
+        },
+        "source_ref": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "content": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "baseline",
+        "environment",
+        "captured_at",
+        "source_ref",
+        "content",
+        "sha256"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Gate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "requirement": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Requirement",
+          "type": "string"
+        },
+        "expected": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Expected",
+          "type": "string"
+        },
+        "mechanism": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Mechanism",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "requirement",
+        "expected",
+        "mechanism"
+      ],
+      "title": "Gate",
+      "type": "object"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "explanation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "necessary_conditions": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Necessary Conditions",
+          "type": "array"
+        },
+        "falsifier": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Falsifier",
+          "type": "string"
+        },
+        "discriminating_test": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Discriminating Test",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "explanation",
+        "necessary_conditions",
+        "falsifier",
+        "discriminating_test"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "Repair": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "applied": {
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "authorized": {
+          "title": "Authorized",
+          "type": "boolean"
+        },
+        "authority_ref": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Authority Ref",
+          "type": "string"
+        },
+        "expected_epoch": {
+          "minimum": 0,
+          "title": "Expected Epoch",
+          "type": "integer"
+        },
+        "observed_epoch": {
+          "minimum": 0,
+          "title": "Observed Epoch",
+          "type": "integer"
+        },
+        "baseline": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Baseline",
+          "type": "string"
+        },
+        "regression_gates": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Regression Gates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "description",
+        "applied",
+        "authorized",
+        "authority_ref",
+        "expected_epoch",
+        "observed_epoch",
+        "baseline",
+        "regression_gates"
+      ],
+      "title": "Repair",
+      "type": "object"
+    },
+    "TaskBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "baseline": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Baseline",
+          "type": "string"
+        },
+        "completed_at": {
+          "maxLength": 40,
+          "title": "Completed At",
+          "type": "string"
+        },
+        "required_gates": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Required Gates",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "baseline",
+        "completed_at",
+        "required_gates",
+        "evidence_refs"
+      ],
+      "title": "TaskBoundary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "$ref": "#/$defs/Contract"
+    }
+  },
+  "required": [
+    "contract"
+  ],
+  "title": "Request",
+  "type": "object"
+}

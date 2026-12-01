@@ -1,0 +1,38 @@
+........................................................................ [ 80%]
+.................                                                        [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.3-final-0 _______________
+
+Name                            Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------
+scripts\build_example.py           21      0      2      0   100%
+scripts\campaign.py                36      0      6      0   100%
+scripts\check_schema.py            18      1      4      1    91%   26
+scripts\check_structure.py         22      0     10      0   100%
+scripts\encounter.py               10      0      6      0   100%
+scripts\oracle.py                   1      0      0      0   100%
+scripts\reconcile_campaign.py      22      3      6      1    86%   26-28
+scripts\tracer.py                  16      0      2      0   100%
+scripts\verify_install.py          41      0      6      0   100%
+src\hmt_rrca\__init__.py            1      0      0      0   100%
+src\hmt_rrca\audit.py               8      0      0      0   100%
+src\hmt_rrca\base.py               14      0      2      0   100%
+src\hmt_rrca\causal.py             20      0     12      0   100%
+src\hmt_rrca\cli.py                56      5     10      3    88%   18-19, 22, 58-59
+src\hmt_rrca\codec.py              20      0      6      0   100%
+src\hmt_rrca\contract.py           18      0      0      0   100%
+src\hmt_rrca\cumulative.py         34      0     14      0   100%
+src\hmt_rrca\engine.py             41      0     16      0   100%
+src\hmt_rrca\evidence.py           27      0     12      0   100%
+src\hmt_rrca\findings.py            4      0      0      0   100%
+src\hmt_rrca\ledger.py             29      0     10      0   100%
+src\hmt_rrca\links.py              47      0     24      0   100%
+src\hmt_rrca\records.py            16      0      0      0   100%
+src\hmt_rrca\reports.py            13      0      0      0   100%
+src\hmt_rrca\results.py             4      0      0      0   100%
+src\hmt_rrca\server.py             43      0      6      0   100%
+---------------------------------------------------------------------------
+TOTAL                             582      9    154      5    98%
+Coverage JSON written to file evidence/coverage.json
+Required test coverage of 90.0% reached. Total coverage: 98.10%
+89 passed in 25.82s

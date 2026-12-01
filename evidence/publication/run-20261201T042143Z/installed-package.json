@@ -1,0 +1,8 @@
+{
+  "wheel": "hmt_rrca-0.1.0-py3-none-any.whl",
+  "sha256": "fbb57f9393610e02b08e02eec73314f367d20a5f0ce09a63c43aca8c58a501e6",
+  "scope": "fresh venv outside source checkout",
+  "tests": "..............                                                           [100%]\n14 passed in 7.84s",
+  "skill_resources_match": true,
+  "status": "PASS"
+}

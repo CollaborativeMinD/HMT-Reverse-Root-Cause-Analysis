@@ -1,0 +1,16 @@
+[
+  {
+    "gate": "G-COVERAGE",
+    "original_reference": "evidence/coverage.json",
+    "corrected_reference": "evidence/runs/implementation-20261201T035535Z/coverage.json",
+    "sha256_unchanged": "1cf4f473bb9fb9355ff62a9dfb71503d44baaf0efc62ce6be11b5e293c0fe146",
+    "reason": "Bind to retained run snapshot instead of mutable latest projection."
+  },
+  {
+    "gate": "G-PACKAGE",
+    "original_reference": "evidence/installed-package.json",
+    "corrected_reference": "evidence/runs/implementation-20261201T035535Z/installed-package.json",
+    "sha256_unchanged": "13a183395edb0e5a47bd4cda3b26f6f8e5f36bce43f09e3612e696803598664c",
+    "reason": "Bind to retained run snapshot instead of mutable latest projection."
+  }
+]
