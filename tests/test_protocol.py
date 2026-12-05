@@ -19,6 +19,14 @@ def test_real_stdio(raw):
             await session.initialize()
             tools = (await session.list_tools()).tools
             assert {t.name for t in tools} == set(TOOLS)
+            descriptions = {t.name: t.description.lower() for t in tools}
+            assert len(set(descriptions.values())) == len(tools)
+            for name, cue in (("audit_information_integrity", "five"), ("review_causal_chain", "intervention"),
+                              ("verify_repair", "regression")):
+                assert cue in descriptions[name] and "alias" in descriptions[name]
+            report_description = descriptions["emit_investigation_report"]
+            assert "markdown" in report_description and "html" in report_description
+            assert all("contract" in description for description in descriptions.values())
             for tool in tools:
                 assert tool.annotations.readOnlyHint and not tool.annotations.openWorldHint
                 result = await session.call_tool(tool.name, raw)
