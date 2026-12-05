@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "hmt-rrca",
+  "baseline_version": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+  "scope": "Three receiver scenarios for the MCP tool-description candidate under the repository publication gate.",
+  "limitations": [
+    "Evidence is derived from the candidate's local pytest JUnit records.",
+    "This gate covers the three named receiver cases. It does not measure model selection or Glama rescoring."
+  ],
+  "as_of": "2026-12-05T00:12:20.968614+00:00",
+  "environment_id": "linux-python3-12-16",
+  "claims": [
+    {
+      "id": "C_RECEIVER",
+      "statement": "The three named receiver tests pass on the recorded baseline.",
+      "code_refs": [
+        "src/hmt_rrca/server.py",
+        "src/hmt_rrca/cumulative.py"
+      ],
+      "scenarios": [
+        {
+          "id": "S_VALID",
+          "mode": "positive",
+          "description": "Valid contracts produce typed reports through actual stdio",
+          "expected": "PASS",
+          "blocking": true
+        },
+        {
+          "id": "S_REJECT",
+          "mode": "negative",
+          "description": "Stale and conflicting observations produce rejection findings",
+          "expected": "PASS",
+          "blocking": true
+        },
+        {
+          "id": "S_RECOVERY",
+          "mode": "regression",
+          "description": "Witnessed restoration closes repair while failed historical rows remain",
+          "expected": "PASS",
+          "blocking": true
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV_S_VALID",
+      "scenario_id": "S_VALID",
+      "source_ref": "evidence/runs/mcp-discovery-20261205T001059Z/pytest.xml#test_real_stdio",
+      "tool_id": "hmt-rrca",
+      "baseline_version": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+      "environment_id": "linux-python3-12-16",
+      "captured_at": "2026-12-05T00:12:05.281734+00:00",
+      "content": "{\"actual\":\"PASS\",\"case_id\":\"tests.test_protocol::test_real_stdio\",\"method\":\"executed\",\"producer\":\"pytest-junit-receipt\",\"run_id\":\"R9f5bf6305e8862358b421d94d2378e07\",\"scenario_id\":\"S_VALID\"}",
+      "sha256": "ef9552641e5cd355aff18623cbcbcff46119d7a2c475b0c4879953207030cde6"
+    },
+    {
+      "id": "EV_S_REJECT",
+      "scenario_id": "S_REJECT",
+      "source_ref": "evidence/runs/mcp-discovery-20261205T001059Z/pytest.xml#test_real_rejection_receipts",
+      "tool_id": "hmt-rrca",
+      "baseline_version": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+      "environment_id": "linux-python3-12-16",
+      "captured_at": "2026-12-05T00:12:05.281734+00:00",
+      "content": "{\"actual\":\"PASS\",\"case_id\":\"tests.test_protocol::test_real_rejection_receipts\",\"method\":\"executed\",\"producer\":\"pytest-junit-receipt\",\"run_id\":\"R9f5bf6305e8862358b421d94d2378e07\",\"scenario_id\":\"S_REJECT\"}",
+      "sha256": "3e045f5d5ce9207acb1de6ee257c53dabfa29c5baa954e4043b68661ffcd4440"
+    },
+    {
+      "id": "EV_S_RECOVERY",
+      "scenario_id": "S_RECOVERY",
+      "source_ref": "evidence/runs/mcp-discovery-20261205T001059Z/pytest.xml#test_witnessed_regression_then_restoration",
+      "tool_id": "hmt-rrca",
+      "baseline_version": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+      "environment_id": "linux-python3-12-16",
+      "captured_at": "2026-12-05T00:12:05.281734+00:00",
+      "content": "{\"actual\":\"PASS\",\"case_id\":\"tests.test_recovery::test_witnessed_regression_then_restoration\",\"method\":\"executed\",\"producer\":\"pytest-junit-receipt\",\"run_id\":\"R9f5bf6305e8862358b421d94d2378e07\",\"scenario_id\":\"S_RECOVERY\"}",
+      "sha256": "739f971672734110980b9787d6501327177e92eff9fdec56ac9daee666459b56"
+    }
+  ]
+}

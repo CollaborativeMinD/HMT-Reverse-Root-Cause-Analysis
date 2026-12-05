@@ -1,0 +1,38 @@
+{
+  "audit_information_integrity": {
+    "description": "Check the five audit answers and their supporting evidence for missing or contradicted claims. Supply the full contract on each call. All three assessment aliases independently return the same complete assessment.",
+    "remaining_descriptor_sha256": "1c4dda4418119942daa50b9bcc3e75cd23c5fecd482e8e9927606496cc552970",
+    "repaired": "488fc43fb77ebaba8a30b286d65a988bd8d961eae8916f8ad569787836c10235",
+    "repaired_assessment": "b86fa6eb0c3a5327e79360bcbae370540d00c9056c95eaf6a60690e3aa694d6e",
+    "unauthorized": "80051620a74bb7e6ed332ff09cd6fd07392e827e67f02cfc4e233a099addecbc",
+    "unauthorized_assessment": "e3efb7f9b1ca85d905a2faf4981cbd2d06579ccb7488c66c3cd65ed287342995",
+    "malformed": "1cbe27b41b05ba52bc935ddc70220ec55cdc239c7b75999ad6b8c5f25585bcbd"
+  },
+  "review_causal_chain": {
+    "description": "Trace a symptom upstream through claimed causal edges. Review the submitted deletion, restoration, control, and compensation intervention results. Supply the full contract on each call. All three assessment aliases independently return the same complete assessment.",
+    "remaining_descriptor_sha256": "b81a1df04753d558fbc07ef24c62fec48aa0c0b5e22d0d1b4796f280bad28207",
+    "repaired": "488fc43fb77ebaba8a30b286d65a988bd8d961eae8916f8ad569787836c10235",
+    "repaired_assessment": "b86fa6eb0c3a5327e79360bcbae370540d00c9056c95eaf6a60690e3aa694d6e",
+    "unauthorized": "80051620a74bb7e6ed332ff09cd6fd07392e827e67f02cfc4e233a099addecbc",
+    "unauthorized_assessment": "e3efb7f9b1ca85d905a2faf4981cbd2d06579ccb7488c66c3cd65ed287342995",
+    "malformed": "1cbe27b41b05ba52bc935ddc70220ec55cdc239c7b75999ad6b8c5f25585bcbd"
+  },
+  "verify_repair": {
+    "description": "Check whether submitted repair and regression records support verified_repair. Admission decisions belong to the host. Supply the full contract on each call. All three assessment aliases independently return the same complete assessment.",
+    "remaining_descriptor_sha256": "40191d38197b87f25990c1d17d12a06f5f48303338437989ac50c4c5023bf986",
+    "repaired": "488fc43fb77ebaba8a30b286d65a988bd8d961eae8916f8ad569787836c10235",
+    "repaired_assessment": "b86fa6eb0c3a5327e79360bcbae370540d00c9056c95eaf6a60690e3aa694d6e",
+    "unauthorized": "80051620a74bb7e6ed332ff09cd6fd07392e827e67f02cfc4e233a099addecbc",
+    "unauthorized_assessment": "e3efb7f9b1ca85d905a2faf4981cbd2d06579ccb7488c66c3cd65ed287342995",
+    "malformed": "1cbe27b41b05ba52bc935ddc70220ec55cdc239c7b75999ad6b8c5f25585bcbd"
+  },
+  "emit_investigation_report": {
+    "description": "Supply the full contract directly when you need a report. Returns the complete assessment, structured record, Markdown, and offline HTML in the response. The caller handles any file export.",
+    "remaining_descriptor_sha256": "f2c06e87dba725c6466505a28e0787edaba40852f3b420e5c487867c635aad14",
+    "repaired": "96307f901250bd859d4d18bfcceafd8ac77232f1806866dc75f329140a6e66be",
+    "repaired_assessment": "b86fa6eb0c3a5327e79360bcbae370540d00c9056c95eaf6a60690e3aa694d6e",
+    "unauthorized": "8f549b5f5aa805d4513b35906e62ab8a0ad41f8f45af1f62d515d2c027f67eea",
+    "unauthorized_assessment": "e3efb7f9b1ca85d905a2faf4981cbd2d06579ccb7488c66c3cd65ed287342995",
+    "malformed": "1cbe27b41b05ba52bc935ddc70220ec55cdc239c7b75999ad6b8c5f25585bcbd"
+  }
+}

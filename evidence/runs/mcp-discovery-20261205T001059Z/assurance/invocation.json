@@ -1,0 +1,10 @@
+{
+  "method": "EvaluationContract.model_validate_json followed by emit_delta_report",
+  "reference_commit": "f705066a16d06fc7a6a3317def466469ec824814",
+  "junit": "9f5bf6305e8862358b421d94d2378e07795fe6a73441720044d978931e05216f",
+  "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+  "captured_at": "2026-12-05T00:12:05.281734+00:00",
+  "evaluated_at": "2026-12-05T00:12:20.968614+00:00",
+  "environment_id": "linux-python3-12-16",
+  "evaluator_scope": "Three previously established receiver scenarios"
+}

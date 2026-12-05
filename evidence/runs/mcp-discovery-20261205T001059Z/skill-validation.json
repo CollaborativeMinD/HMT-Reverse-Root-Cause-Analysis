@@ -1,0 +1,23 @@
+{
+  "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+  "timestamp": "2026-12-05T00:11:04.774707+00:00",
+  "command": [
+    "rrca-verify/.venv/bin/python",
+    "gate-tools/verify_skill.py",
+    "gate-tools/quick_validate.py",
+    "rrca-verify"
+  ],
+  "exit": 0,
+  "underlying_validator": [
+    "rrca-verify/.venv/bin/python",
+    "gate-tools/quick_validate.py",
+    "rrca-verify"
+  ],
+  "validator_sha256": "6068513d924ed3559e186dfcdead7439129828dcf402167fd925c06dffbf2806",
+  "log_sha256": "462a1a5afe627c13f31ddf6bb4200ba5c3eda7a65a31cbabb80cf2c6b1e6c94a",
+  "files": {
+    "SKILL.md": "8e5f94972610b299e7dab96758b2e9e94acf6ec7ab6b53b696d01f1b6de8b2eb",
+    "references/contract.md": "3faeffaffeb2de462acfc35e2cdf9c3e9432f32c40c803fd6a78a99a30004ed5",
+    "references/policies.md": "c4b54d6840cc24058a871bc27558247917a894ca9b7bae6c00927dee94ec4ff1"
+  }
+}

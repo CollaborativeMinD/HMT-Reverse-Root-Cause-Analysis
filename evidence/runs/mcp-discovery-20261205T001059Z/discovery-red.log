@@ -1,0 +1,51 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_real_stdio ________________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/workspace/scratch/5ad8fe4ecbef/rrca-verify/tests/test_protocol.py", line 43, in test_real_stdio
+  |     asyncio.run(campaign())
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+  |     return runner.run(main)
+  |            ^^^^^^^^^^^^^^^^
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+  |     return future.result()
+  |            ^^^^^^^^^^^^^^^
+  |   File "/workspace/scratch/5ad8fe4ecbef/rrca-verify/tests/test_protocol.py", line 18, in campaign
+  |     async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
+  |                ^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 231, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/workspace/scratch/5ad8fe4ecbef/rrca-verify/.venv/lib/python3.12/site-packages/mcp/client/stdio/__init__.py", line 183, in stdio_client
+  |     anyio.create_task_group() as tg,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/workspace/scratch/5ad8fe4ecbef/rrca-verify/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/workspace/scratch/5ad8fe4ecbef/rrca-verify/tests/test_protocol.py", line 18, in campaign
+    |     async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
+    |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/scratch/5ad8fe4ecbef/rrca-verify/.venv/lib/python3.12/site-packages/mcp/shared/session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/scratch/5ad8fe4ecbef/rrca-verify/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/workspace/scratch/5ad8fe4ecbef/rrca-verify/tests/test_protocol.py", line 23, in campaign
+      |     assert len(set(descriptions.values())) == len(tools)
+      | AssertionError: assert 1 == 4
+      |  +  where 1 = len({'review the complete supplied investigation; no effects.'})
+      |  +    where {'review the complete supplied investigation; no effects.'} = set(dict_values(['review the complete supplied investigation; no effects.', 'review the complete supplied investigation; n... 'review the complete supplied investigation; no effects.', 'review the complete supplied investigation; no effects.']))
+      |  +      where dict_values(['review the complete supplied investigation; no effects.', 'review the complete supplied investigation; n... 'review the complete supplied investigation; no effects.', 'review the complete supplied investigation; no effects.']) = <built-in method values of dict object at 0x7eff12effb00>()
+      |  +        where <built-in method values of dict object at 0x7eff12effb00> = {'audit_information_integrity': 'review the complete supplied investigation; no effects.', 'review_causal_chain': 'rev...ed investigation; no effects.', 'emit_investigation_report': 'review the complete supplied investigation; no effects.'}.values
+      |  +  and   4 = len([Tool(name='audit_information_integrity', title=None, description='Review the complete supplied investigation; no effe...=None, readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False), meta=None, execution=None)])
+      +------------------------------------
+=========================== short test summary info ============================
+FAILED tests/test_protocol.py::test_real_stdio - AssertionError("assert 1 == ...
+1 failed in 0.85s

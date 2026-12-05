@@ -1,0 +1,194 @@
+[
+  {
+    "timestamp": "2026-12-05T00:11:32.325123+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-TRACER",
+    "requirement": "RRCA-TRACER-001",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-TRACER.log",
+    "evidence_hash_reason": "9e6d1e7316cad1608f41c1d7cd60fd201f2fb919d06c060f271cdf3ed30c3e5e",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "scripts/tracer.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:11:33.814002+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-TEST",
+    "requirement": "VV-002",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-TEST.log",
+    "evidence_hash_reason": "583dc82eab9d0526b5384dca88c2feff570746c54f86bfd173129bbbf34dbed4",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "run",
+      "pytest",
+      "-q",
+      "--cov",
+      "--cov-report=json:evidence/coverage.json",
+      "--junitxml=evidence/pytest.xml"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:12:05.743162+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-STRUCTURE",
+    "requirement": "SC-003-004",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-STRUCTURE.log",
+    "evidence_hash_reason": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "scripts/check_structure.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:12:05.799526+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-LINT",
+    "requirement": "R_STRUCTURE",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-LINT.log",
+    "evidence_hash_reason": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "run",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:12:05.504971+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-SCHEMA",
+    "requirement": "RE-008",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-SCHEMA.log",
+    "evidence_hash_reason": "465704c8913d002d36c03bafbca78e8b020d85e1e398ffd7689b265c8561eab6",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "scripts/check_schema.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:12:05.699527+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-CAMPAIGN",
+    "requirement": "VV-004-006",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-CAMPAIGN.log",
+    "evidence_hash_reason": "2927d131a4470c0980d78d2b90057ce96c043e13a10dd394b0db7fa43cb77a19",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "scripts/reconcile_campaign.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:11:04.774707+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-SKILL",
+    "requirement": "R_PACKAGE",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-SKILL.log",
+    "evidence_hash_reason": "462a1a5afe627c13f31ddf6bb4200ba5c3eda7a65a31cbabb80cf2c6b1e6c94a",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": "See skill-validation.json",
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:12:05.504971+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-COVERAGE",
+    "requirement": "VV-002",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-SCHEMA.log",
+    "evidence_hash_reason": "465704c8913d002d36c03bafbca78e8b020d85e1e398ffd7689b265c8561eab6",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "scripts/check_schema.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:12:05.823666+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-PACKAGE",
+    "requirement": "R_PACKAGE",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-PACKAGE.log",
+    "evidence_hash_reason": "d076eab339cc6bdbb6476de2d60867315114aacdd8bac08867267f491842a5eb",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "build"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:12:20.971495+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-ASSURANCE",
+    "requirement": "MA-scope-bound-evaluation",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-ASSURANCE.log",
+    "evidence_hash_reason": "31091dd4cc3bb84edd252a1e02d7b7b10ff291d88b49019ebf56abd1b8d6f71c",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": "Pinned native evaluator; see assurance/invocation.json and contract.json",
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:11:32.513015+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-DISCOVERY",
+    "requirement": "MCP discovery advertises the existing routing contract",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-DISCOVERY.log",
+    "evidence_hash_reason": "f110ea65f6d33cdc6322b155f056abd01a7abd63e18b0f61e05569402024ad9d",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": [
+      "uv",
+      "run",
+      "pytest",
+      "-q",
+      "tests/test_protocol.py::test_real_stdio"
+    ],
+    "exit_code": 0
+  },
+  {
+    "timestamp": "2026-12-05T00:12:09.376143+00:00",
+    "task": "mcp-discovery",
+    "gate_id": "G-PARITY",
+    "requirement": "All non-description discovery fields and tested call results match",
+    "status": "PASS",
+    "evidence_ref": "evidence/runs/mcp-discovery-20261205T001059Z/G-PARITY.log",
+    "evidence_hash_reason": "93284eae1fb120a14fdac9a9c171b8f8882b9390e073d51dc2518f8307fd55c5",
+    "baseline": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+    "command": "python compare.py discovery-before.json discovery-after.json",
+    "exit_code": 0
+  }
+]
