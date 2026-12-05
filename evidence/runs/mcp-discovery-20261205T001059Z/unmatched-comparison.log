@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/5ad8fe4ecbef/compare.py", line 12, in <module>
+    assert after[name][key] == value, (name, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('audit_information_integrity', 'repaired')

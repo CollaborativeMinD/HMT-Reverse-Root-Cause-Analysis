@@ -1,0 +1,49 @@
+{
+  "base_commit": "cd264a85673f63890121ad00212847225edcaf84",
+  "candidate_commit": "07bdb46c17f213b1f2222f162035deec7af6798a",
+  "candidate_git_tree": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+  "environment": "Linux / Python 3.12.16, uv frozen lock",
+  "pytest_passed": 91,
+  "branch_coverage": {
+    "covered": 145,
+    "total": 154
+  },
+  "discovery": {
+    "tools": 4,
+    "unique_descriptions_before": 1,
+    "unique_descriptions_after": 4,
+    "fixture_sha256": "1abc51e8da4e4489639b2b01123076edd0fa1643b60aaf963791f3367f50cb84",
+    "replay": "At each revision, run observe.py with the same baseline example file over real SDK stdio. Compare captured JSON using compare.py.",
+    "calls_per_revision": 12,
+    "inputs": [
+      "repository repaired example",
+      "same example with repair.authorized false",
+      "empty arguments"
+    ],
+    "full_result_hash_matches": 12
+  },
+  "preserved_observations": [
+    {
+      "receipt": "discovery-red.log",
+      "exit_code": 1,
+      "observation": "The new protocol assertion found one description for four tools on the parent source."
+    },
+    {
+      "receipt": "unmatched-comparison.log",
+      "exit_code": 1,
+      "observation": "The fixture builder regenerated time-dependent input between captures. Different input digests invalidate this comparison. The matched replay used the archived parent fixture on both sides.",
+      "regenerated_fixture_sha256": "a26b7e6519870d8295b2d96fa017450ea20d5ab048b454ddd8af2375996e187f",
+      "capture": "discovery-after-rebuilt-fixture.json"
+    }
+  ],
+  "replay_wheel_sha256": "c33e46eb41368affc183dace9e0802468bb4a5fdbc821762c6ce31f02a73ec41",
+  "built_wheel_matches_installed_wheel": true,
+  "assurance_scope": "Three declared receiver scenarios. Routing metadata and full-response parity are checked separately.",
+  "external_observations": {
+    "glama_inspected_release": "0.1.0",
+    "glama_disambiguation": 2,
+    "glama_scale": 5,
+    "snapshot": "https://glama.ai/mcp/servers/CollaborativeMinD/HMT-Reverse-Root-Cause-Analysis",
+    "scope": "No independent model-routing performance or target repair claim."
+  }
+}

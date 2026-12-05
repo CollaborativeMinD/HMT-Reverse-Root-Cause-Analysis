@@ -16,6 +16,30 @@ from .results import Assessment, Report
 TOOLS = {"audit_information_integrity": evaluate, "review_causal_chain": evaluate,
          "verify_repair": evaluate, "emit_investigation_report": report}
 
+ASSESSMENT_USAGE = (
+    " Supply the full contract on each call. All three assessment aliases independently "
+    "return the same complete assessment."
+)
+DESCRIPTIONS = {
+    "audit_information_integrity": (
+        "Check the five audit answers and their supporting evidence for missing or "
+        "contradicted claims." + ASSESSMENT_USAGE
+    ),
+    "review_causal_chain": (
+        "Trace a symptom upstream through claimed causal edges. Review the submitted "
+        "deletion, restoration, control, and compensation intervention results." + ASSESSMENT_USAGE
+    ),
+    "verify_repair": (
+        "Check whether submitted repair and regression records support verified_repair. "
+        "Admission decisions belong to the host." + ASSESSMENT_USAGE
+    ),
+    "emit_investigation_report": (
+        "Supply the full contract directly when you need a report. Returns the complete "
+        "assessment, structured record, Markdown, and offline HTML in the response. "
+        "The caller handles any file export."
+    ),
+}
+
 
 def error(code):
     return CallToolResult(isError=True, content=[TextContent(type="text", text=code)])
@@ -42,7 +66,7 @@ def create_server():
 
     @server.list_tools()
     async def list_tools():
-        return [Tool(name=name, description="Review the complete supplied investigation; no effects.",
+        return [Tool(name=name, description=DESCRIPTIONS[name],
                      inputSchema=Request.model_json_schema(),
                      outputSchema=(Report if name == "emit_investigation_report" else Assessment).model_json_schema(),
                      annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,

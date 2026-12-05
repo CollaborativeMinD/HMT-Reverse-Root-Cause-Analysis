@@ -1,0 +1,134 @@
+{
+  "evaluator_version": "0.1.1+container.1",
+  "contract_sha256": "f5a2ca5fbb72c5c26f9f32716bfb35fd1ad7ebe41baa36e728e382b19346e140",
+  "tool_id": "hmt-rrca",
+  "baseline_version": "8ee65138f12e88570630d7dc0ec3af9628cebea3",
+  "scope": "Three receiver scenarios for the MCP tool-description candidate under the repository publication gate.",
+  "as_of": "2026-12-05T00:12:20.968614+00:00",
+  "primary_disposition": "STABLE_AS_IS",
+  "reason_code": "SCOPED_WITNESSES_MATCH",
+  "delta_required": false,
+  "admission_authorized": false,
+  "security_certification": false,
+  "evidence_basis": "Consistency of caller-supplied execution records against a caller-declared contract. Hashes verify content integrity, not producer identity, execution authenticity, or truth.",
+  "limitations": [
+    "Evidence is derived from the candidate's local pytest JUnit records.",
+    "This gate covers the three named receiver cases. It does not measure model selection or Glama rescoring.",
+    "No independent execution or producer authentication is performed.",
+    "No inference of completeness outside declared claims, scenarios, and couplings.",
+    "A matching witness establishes neither causal attribution nor generalization."
+  ],
+  "evidence_checks": [
+    {
+      "evidence_id": "EV_S_RECOVERY",
+      "scenario_id": "S_RECOVERY",
+      "usable": true,
+      "reason_code": "USABLE_SUBMITTED_WITNESS",
+      "actual": "PASS"
+    },
+    {
+      "evidence_id": "EV_S_REJECT",
+      "scenario_id": "S_REJECT",
+      "usable": true,
+      "reason_code": "USABLE_SUBMITTED_WITNESS",
+      "actual": "PASS"
+    },
+    {
+      "evidence_id": "EV_S_VALID",
+      "scenario_id": "S_VALID",
+      "usable": true,
+      "reason_code": "USABLE_SUBMITTED_WITNESS",
+      "actual": "PASS"
+    }
+  ],
+  "findings": [],
+  "requirements": [],
+  "coverage": {
+    "declared_scenarios": 3,
+    "exercised_scenarios": 3,
+    "satisfied_scenarios": 3,
+    "missing_mode_obligations": 0,
+    "basis": "declared_scenarios_only"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "claim:C_RECEIVER",
+        "kind": "claim",
+        "label": "The three named receiver tests pass on the recorded baseline."
+      },
+      {
+        "id": "disposition:primary",
+        "kind": "disposition",
+        "label": "STABLE_AS_IS"
+      },
+      {
+        "id": "evidence:EV_S_RECOVERY",
+        "kind": "evidence",
+        "label": "evidence/runs/mcp-discovery-20261205T001059Z/pytest.xml#test_witnessed_regression_then_restoration"
+      },
+      {
+        "id": "evidence:EV_S_REJECT",
+        "kind": "evidence",
+        "label": "evidence/runs/mcp-discovery-20261205T001059Z/pytest.xml#test_real_rejection_receipts"
+      },
+      {
+        "id": "evidence:EV_S_VALID",
+        "kind": "evidence",
+        "label": "evidence/runs/mcp-discovery-20261205T001059Z/pytest.xml#test_real_stdio"
+      },
+      {
+        "id": "scenario:S_RECOVERY",
+        "kind": "scenario",
+        "label": "Witnessed restoration closes repair while failed historical rows remain"
+      },
+      {
+        "id": "scenario:S_REJECT",
+        "kind": "scenario",
+        "label": "Stale and conflicting observations produce rejection findings"
+      },
+      {
+        "id": "scenario:S_VALID",
+        "kind": "scenario",
+        "label": "Valid contracts produce typed reports through actual stdio"
+      }
+    ],
+    "edges": [
+      {
+        "source": "claim:C_RECEIVER",
+        "target": "disposition:primary",
+        "relation": "scoped_match"
+      },
+      {
+        "source": "claim:C_RECEIVER",
+        "target": "scenario:S_RECOVERY",
+        "relation": "regression"
+      },
+      {
+        "source": "claim:C_RECEIVER",
+        "target": "scenario:S_REJECT",
+        "relation": "negative"
+      },
+      {
+        "source": "claim:C_RECEIVER",
+        "target": "scenario:S_VALID",
+        "relation": "positive"
+      },
+      {
+        "source": "scenario:S_RECOVERY",
+        "target": "evidence:EV_S_RECOVERY",
+        "relation": "submitted"
+      },
+      {
+        "source": "scenario:S_REJECT",
+        "target": "evidence:EV_S_REJECT",
+        "relation": "submitted"
+      },
+      {
+        "source": "scenario:S_VALID",
+        "target": "evidence:EV_S_VALID",
+        "relation": "submitted"
+      }
+    ]
+  }
+}
